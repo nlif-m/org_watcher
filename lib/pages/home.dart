@@ -1,18 +1,14 @@
-import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:org_flutter/org_flutter.dart';
 import 'package:org_watcher/database.dart';
 import 'package:org_watcher/pages/file.dart';
+import 'package:org_watcher/pages/models/home_page_model.dart';
 import 'package:org_watcher/utils/logger.dart' show Log;
-
 import 'package:provider/provider.dart';
 
-import 'package:org_watcher/pages/models/home_page_model.dart';
-
 class HomePage extends StatefulWidget {
-  HomePage();
+  const HomePage({super.key});
 
   @override
   HomePageState createState() => HomePageState();
@@ -38,7 +34,7 @@ class HomePageState extends State<HomePage> {
                     final dir = await FilePicker.platform
                         .getDirectoryPath(dialogTitle: "Select org directory");
                     if (dir != null) {
-                      Log.i.i("User select directory ${dir}");
+                      Log.i.i("User select directory $dir");
                       await model.changeOrgDirectory(dir);
                     }
                   }),
@@ -120,10 +116,12 @@ class HomePageState extends State<HomePage> {
                                           orgFile.snippetorgFiles163 == null
                                               ? null
                                               : ConstrainedBox(
-                                                constraints: BoxConstraints(maxHeight: 1000),
-                                                child: OrgText(
-                                                    orgFile.snippetorgFiles163!),
-                                              ),
+                                                  constraints: BoxConstraints(
+                                                      maxHeight: 1000),
+                                                  child: OrgText(
+                                                    orgFile.snippetorgFiles163!,
+                                                  ),
+                                                ),
                                       onTap: () => Navigator.of(context).push(
                                           FilePage.route(FilePage(
                                               filename: orgFile.filename,

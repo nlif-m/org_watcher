@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:org_flutter/org_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class FilePage extends StatelessWidget {
   final String filename;
   final String content;
 
-  static MaterialPageRoute route(FilePage page) =>
-      MaterialPageRoute(builder: (context) => page);
   const FilePage({required this.filename, required this.content});
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -26,11 +24,19 @@ class FilePage extends StatelessWidget {
             Flexible(
                 child: Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Org(content),
+              child: Org(content, onLinkTap: (link) async {
+                if (link.location.startsWith("http")) {
+                  final uri = Uri.parse(link.location);
+                  await launchUrl(uri);
+                }
+              }),
             )),
           ]),
         ),
       ),
     );
   }
+
+  static MaterialPageRoute route(FilePage page) =>
+      MaterialPageRoute(builder: (context) => page);
 }

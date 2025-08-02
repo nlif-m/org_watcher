@@ -1,0 +1,7 @@
+-- CREATE TABLE IF NOT EXISTS org_files_real (id INTEGER PRIMARY KEY AUTOINCREMENT, filename TEXT, content TEXT);
+
+CREATE VIRTUAL TABLE org_files USING fts5(filename, content);
+
+OrgFilesWithFts5: SELECT * FROM org_files WHERE org_files MATCH :match ORDER BY rank;
+OrgFilesWithFts5Snippet: SELECT *, snippet(org_files, 1, '*', '*', ' ', 63) FROM org_files WHERE org_files MATCH :match ORDER BY rank;
+addOrgFile: INSERT INTO org_files (filename, content) VALUES (:filename, :content);

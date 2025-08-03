@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:org_watcher/database.dart';
 import 'package:org_watcher/utils/logger.dart' show Log;
 import 'package:path/path.dart' as p;
+import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OrgFilesService {
@@ -27,12 +28,22 @@ class OrgFilesService {
 
   Future recacheOrgFolder() async {
     if (orgDirectory == null) return;
+    if (Platform.isAndroid) {
+      final status = await Permission.manageExternalStorage.request();
+
+      if (!status.isGranted) {
+        Log.i.i("Don't have access to storage, so can't recache orgFolder");
+        return;
+      }
+    }
+
     await clearDatabase();
 
     final dir = Directory(orgDirectory!);
     final queue = <Future>[];
     Log.i.i("Start reading dir ${dir} for .org files");
-    await for (final entry in dir.list()) {
+    final dirStream = dir.list();
+    await for (final entry in dirStream) {
       if (p.extension(entry.path) == ".org") {
         final f = File(entry.path);
 

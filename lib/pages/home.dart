@@ -26,7 +26,7 @@ class HomePageState extends State<HomePage> {
     return SafeArea(
       child: Scaffold(
           appBar: AppBar(
-            title: Text("Current org folder: ${model.orgDirectory()}"),
+            title: Text("Current org folder: ${model.orgDirectory()}", maxLines: 2, style: TextStyle(fontSize: 16),),
             actions: [
               IconButton(
                   icon: Icon(Icons.settings),
